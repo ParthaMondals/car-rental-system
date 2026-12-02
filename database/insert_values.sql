@@ -33,7 +33,7 @@ INSERT INTO car_owner (name, phone, aadhaar_no, pin_code, street) VALUES
 ('Siddharth Deshmukh',     '9876543210', '567890123456', '400053', 'Veera Desai Road, Andheri West'),
 ('Neha Kulkarni',    '9700045678', '789012345678', '400050', 'Hill Road, Bandra West'),
 ('Rohan Joshi',    '9830078901', '890123456789', '400076', 'Central Avenue, Hiranandani Gardens, Powai'),
-('Vikramaditya Malhotra',    '9847023456', '901234567890', '110001', 'Barakhamba Road, Connaught Place'),
+('Vikramaditya Malhotra',    '9847023456', '901234567890', '110001', 'Barakhamba Road, Connaught Place');
 
 -- Inserting 10 cars with registration numbers linked to owners and models
 INSERT INTO car (registration_no, model, availability_status,owner_id) VALUES
@@ -50,7 +50,7 @@ INSERT INTO car (registration_no, model, availability_status,owner_id) VALUES
 
 
 
--- Inserting 10 customers with contact details and city-mapped addresses
+-- Inserting 20 customers with contact details and city-mapped addresses
 INSERT INTO customer (name, email, phone_no, aadhaar, pin_code, street) VALUES
 ('Arijit Sen', 'arijit.sen@gmail.com', '9831045678', '391758264071', '700016', 'Park Street'),
 ('Sohini Chatterjee', 'sohini.chatterjee@gmail.com', '9874123650', '760281943515', '700019', 'Ballygunge Circular Road'),
@@ -62,6 +62,16 @@ INSERT INTO customer (name, email, phone_no, aadhaar, pin_code, street) VALUES
 ('Neha Sharma', 'neha.sharma@gmail.com', '9892013478', '923847561240', '400050', 'Hill Road'),
 ('Karan Desai', 'karan.desai@gmail.com', '9819876543', '156732480985', '400076', 'Powai Lake Road'),
 ('Aditi Verma', 'aditi.verma@gmail.com', '9811023456', '708451926374', '110001', 'Connaught Place');
+('Vikram Kapoor', 'vikram.kapoor@gmail.com', '9811122233', '482715936204', '110016', 'Hauz Khas'),
+('Sneha Malhotra', 'sneha.malhotra@gmail.com', '9811144455', '618294735182', '110075', 'Dwarka Sector 12'),
+('Arjun Nair', 'arjun.nair@gmail.com', '9822233344', '937152648105', '400053', 'Andheri West'),
+('Pooja Menon', 'pooja.menon@gmail.com', '9822255566', '571824936710', '400076', 'Powai'),
+('Sourav Banerjee', 'sourav.banerjee@gmail.com', '9831177788', '294817365021', '700016', 'Esplanade'),
+('Riya Sen', 'riya.sen@gmail.com', '9831199900', '740512938461', '700091', 'Salt Lake'),
+('Abhishek Das', 'abhishek.das@gmail.com', '9876112233', '831726495108', '700034', 'Behala'),
+('Ananya Roy', 'ananya.roy@gmail.com', '9876134455', '165249837410', '700019', 'Ballygunge'),
+('Rohan Gupta', 'rohan.gupta@gmail.com', '9898112233', '904182736551', '110001', 'Janpath'),
+('Ishita Bose', 'ishita.bose@gmail.com', '9898134455', '356711824905', '400050', 'Bandra');
 
 
 -- Inserting 10 drivers with experience, status and city-mapped addresses
@@ -78,37 +88,58 @@ INSERT INTO driver (name, email, phone_no, aadhaar, experience, status, pin_code
 ('Aman Verma', 'aman.verma@gmail.com', '9811024785', '396375480269', 9, 'Available', '110001', 'Connaught Place', 210.00);
 
 
--- Inserting 10 bookings with self-drive and driver-assigned rentals
-INSERT INTO bookings (customer_id, driver_id, car_id, booking_date, pickup_date, return_date) VALUES
-(1, 1, 1, '2026-11-10 09:30:00', '2026-12-01 10:00:00', '2026-12-01 17:00:00'),
-(2, 2, 2, '2026-11-11 11:00:00', '2026-11-13 00:00:00', '2026-11-16 00:00:00'),
-(3, 3, 3, '2026-11-12 14:15:00', '2026-11-14 09:00:00', '2026-11-14 22:00:00'),
-(4, NULL, 4, '2026-11-13 16:45:00', '2026-11-25 00:00:00', '2026-11-29 00:00:00'),
-(5, 5, 4, '2026-11-18 08:20:00', '2026-12-01 15:00:00', '2026-12-01 18:00:00'),
-(6, NULL, 7, '2026-11-14 10:00:00', '2026-11-28 00:00:00', '2026-11-30 00:00:00'),
-(1, 6, 8, '2026-11-19 12:30:00', '2026-11-29 11:00:00', '2026-11-29 17:00:00'),
-(7, 7, 6, '2026-11-15 15:10:00', '2026-11-29 00:00:00', '2026-11-30 00:00:00'),
-(8, NULL, 9, '2026-11-17 09:00:00', '2026-11-30 0:00:00', '2026-12-02 00:00:00'),
-(10, NULL, 9, '2026-11-18 13:40:00', '2026-12-05 00:00:00', '2026-12-08 00:00:00');
+-- Inserting 20 bookings with self-drive and driver-assigned rentals
+INSERT INTO bookings
+(customer_id,driver_id,car_id,booking_date,pickup_date,return_date) VALUES
+-- Before Dec 2026 (10 bookings)
+(1,1,1,'2026-09-05 10:00:00','2026-09-10 08:00:00','2026-09-10 14:00:00'),
+(2,NULL,2,'2026-09-12 11:00:00','2026-09-18 09:00:00','2026-09-24 09:00:00'),
+(3,2,3,'2026-10-01 09:00:00','2026-10-05 08:00:00','2026-10-07 08:00:00'),
+(4,3,4,'2026-10-06 12:00:00','2026-10-10 08:00:00','2026-10-15 08:00:00'),
+(5,NULL,5,'2026-10-15 09:00:00','2026-10-18 08:00:00','2026-10-18 18:00:00'),
+(1,4,6,'2026-10-22 10:00:00','2026-10-25 10:00:00','2026-10-25 15:00:00'),
+(6,NULL,7,'2026-11-01 09:00:00','2026-11-04 08:00:00','2026-11-08 08:00:00'),
+(7,5,8,'2026-11-08 11:00:00','2026-11-10 08:00:00','2026-11-14 08:00:00'),
+(8,NULL,9,'2026-11-13 09:00:00','2026-11-16 08:00:00','2026-11-20 08:00:00'),
+(9,6,10,'2026-11-20 10:00:00','2026-11-23 08:00:00','2026-11-29 08:00:00'),
+
+-- Dec 1 - Dec 3 (5 bookings)
+
+(10,NULL,1,'2026-12-01 08:00:00','2026-12-01 12:00:00','2026-12-01 19:00:00'),
+(11,7,2,'2026-12-01 09:00:00','2026-12-02 08:00:00','2026-12-05 08:00:00'),
+(12,NULL,3,'2026-12-02 08:30:00','2026-12-02 12:00:00','2026-12-04 12:00:00'),
+(13,8,4,'2026-12-02 09:30:00','2026-12-03 08:00:00','2026-12-07 08:00:00'),
+(14,NULL,5,'2026-12-03 08:00:00','2026-12-03 10:00:00','2026-12-08 10:00:00'),
+
+-- After Dec 3 (5 bookings)
+
+(15,9,6,'2026-12-05 11:00:00','2026-12-10 08:00:00','2026-12-15 08:00:00'),
+(16,NULL,7,'2026-12-06 09:00:00','2026-12-12 08:00:00','2026-12-18 08:00:00'),
+(2,10,8,'2026-12-07 10:00:00','2026-12-20 08:00:00','2026-12-20 12:00:00'),
+(3,NULL,9,'2026-12-08 09:00:00','2026-12-25 08:00:00','2026-12-25 13:00:00'),
+(1,1,10,'2026-12-09 12:00:00','2027-01-04 08:00:00','2027-01-09 08:00:00');
 
 
--- Inserting 10 payment records with mixed methods and statuses
-INSERT INTO payment
-(booking_id, payment_date, amount, payment_method, payment_status)
-
+-- Inserting 20 payment records with mixed methods and statuses
+INSERT INTO payment (booking_id,payment_date,amount, payment_method,payment_status)
 SELECT
     payment_data.booking_id,
-    payment_data.payment_date,
+    CASE
+        WHEN payment_data.payment_status = 'Successful'
+        THEN b.booking_date
+        ELSE b.return_date
+    END AS payment_date,
 
     CASE
         WHEN d.hourly_rate IS NULL THEN
-            m.hourly_base_price * (
+            m.hourly_base_price *
+            (
                 5 * EXTRACT(DAY FROM (b.return_date - b.pickup_date))
                 + EXTRACT(HOUR FROM (b.return_date - b.pickup_date))
             )
-
         ELSE
-            (d.hourly_rate + m.hourly_base_price) * (
+            (d.hourly_rate + m.hourly_base_price) *
+            (
                 5 * EXTRACT(DAY FROM (b.return_date - b.pickup_date))
                 + EXTRACT(HOUR FROM (b.return_date - b.pickup_date))
             )
@@ -117,22 +148,33 @@ SELECT
     payment_data.payment_method,
     payment_data.payment_status
 
-FROM (
+FROM
+(
     VALUES
-    (1, '2026-11-10 09:35:00'::timestamp, 'UPI', 'Successful'),
-    (2, '2026-11-11 11:05:00'::timestamp, 'credit card', 'Successful'),
-    (3, '2026-11-12 14:20:00'::timestamp, 'debit card', 'Successful'),
-    (4, '2026-11-13 16:50:00'::timestamp, 'UPI', 'Successful'),
-    (5, '2026-11-18 08:25:00'::timestamp, 'Cash', 'Pending'),
-    (6, '2026-11-14 10:10:00'::timestamp, 'UPI', 'Successful'),
-    (7, '2026-11-19 12:35:00'::timestamp, 'debit card', 'Successful'),
-    (8, '2026-11-15 15:15:00'::timestamp, 'credit card', 'Successful'),
-    (9, '2026-11-17 09:10:00'::timestamp, 'Cash', 'Pending'),
-    (10, '2026-11-18 13:45:00'::timestamp, 'UPI', 'Successful')
+    (1,'UPI','Successful'),
+    (2,'credit card','Successful'),
+    (3,'debit card','Successful'),
+    (4,'UPI','Successful'),
+    (5,'Cash','Pending'),
+    (6,'UPI','Successful'),
+    (7,'debit card','Successful'),
+    (8,'credit card','Successful'),
+    (9,'Cash','Pending'),
+    (10,'UPI','Successful'),
+    (11,'UPI','Successful'),
+    (12,'credit card','Pending'),
+    (13,'debit card','Successful'),
+    (14,'UPI','Pending'),
+    (15,'Cash','Pending'),
+    (16,'credit card','Pending'),
+    (17,'UPI','Pending'),
+    (18,'debit card','Successful'),
+    (19,'Cash','Pending'),
+    (20,'credit card','Pending')
+
 ) AS payment_data
 (
     booking_id,
-    payment_date,
     payment_method,
     payment_status
 )
@@ -150,4 +192,3 @@ LEFT JOIN driver d
     ON b.driver_id = d.driver_id
 
 ORDER BY payment_data.booking_id;
-
