@@ -26,16 +26,14 @@ INSERT INTO car_model (model, seats, ac, fuel_type, hourly_base_price) VALUES
 
 -- Inserting 1 company owner and 9 private owners with location details
 INSERT INTO car_owner (name, phone, aadhaar_no, pin_code, street) VALUES
-('RentEase Pvt Ltd', '9800000001', NULL,           '700001', '1 Dalhousie Square'),
-('Rajesh Kumar',     '9831012345', '234567890123', '110001', '52 Rajpath Marg'),
-('Priya Sharma',     '9820056789', '345678901234', '400001', '17 Nariman Point'),
-('Arjun Nair',       '9845098765', '456789012345', '560001', '9 Indiranagar 100 Feet Road'),
-('Sunita Verma',     '9876543210', '567890123456', '110092', '24 Lajpat Nagar Road'),
-('Mohammed Irfan',   '9444011234', '678901234567', '600001', '6 Anna Salai'),
-('Deepika Reddy',    '9700045678', '789012345678', '500001', '30 Banjara Hills Road'),
-('Amit Banerjee',    '9830078901', '890123456789', '700016', '13 Rashbehari Avenue'),
-('Kavitha Menon',    '9847023456', '901234567890', '400069', '41 Linking Road'),
-('Suresh Patel',     '9898056789', '012345678901', '700091', '7 Gariahat Road');
+('RentEase Pvt Ltd', '9830145210', NULL,NULL,NULL),
+('Ananya Mukhopadhyay',     '9831012345', '2781245903618', '700019', 'Ballygunge Circular Road'),
+('Debashis Sengupta',     '9820056789', '4528196375044', '700034', 'James Long Sarani, Behala'),
+('Ritam Bhattacharya',       '9845098765', '936170285441', '700091', 'Salt Lake Sector V'),
+('Siddharth Deshmukh',     '9876543210', '567890123456', '400053', 'Veera Desai Road, Andheri West'),
+('Neha Kulkarni',    '9700045678', '789012345678', '400050', 'Hill Road, Bandra West'),
+('Rohan Joshi',    '9830078901', '890123456789', '400076', 'Central Avenue, Hiranandani Gardens, Powai'),
+('Vikramaditya Malhotra',    '9847023456', '901234567890', '110001', 'Barakhamba Road, Connaught Place'),
 
 -- Inserting 10 cars with registration numbers linked to owners and models
 INSERT INTO car (registration_no, model, availability_status,owner_id) VALUES
