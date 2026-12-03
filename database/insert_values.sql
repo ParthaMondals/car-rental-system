@@ -21,7 +21,7 @@ INSERT INTO car_model (model, seats, ac, fuel_type, hourly_base_price) VALUES
 ('Tata Nexon EV', 5, TRUE, 'Electric', 480.00),
 ('Hyundai Creta', 5, TRUE, 'Diesel', 550.00),
 ('Toyota Innova Crysta', 7, TRUE, 'Diesel', 620.00),
-('BMW 3 Series Gran Limousine', 5, TRUE, 'Petrol', 700.00);
+('BMW 3 Series Gran Limousine', 5, TRUE, 'Diesel', 700.00);
 
 
 -- Inserting 1 company owner and 9 private owners with location details
