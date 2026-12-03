@@ -5,7 +5,7 @@ CREATE TABLE pincodes (
     pin_code CHAR(6) PRIMARY KEY,
     city VARCHAR(50) NOT NULL,
     state VARCHAR(20) NOT NULL
-)
+);
 
 -- OWNER TABLE
 -- Stores company and private car owner details

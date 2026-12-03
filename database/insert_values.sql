@@ -27,8 +27,8 @@ INSERT INTO car_model (model, seats, ac, fuel_type, hourly_base_price) VALUES
 -- Inserting 1 company owner and 9 private owners with location details
 INSERT INTO car_owner (name, phone, aadhaar_no, pin_code, street) VALUES
 ('RentEase Pvt Ltd', '9830145210', NULL,NULL,NULL),
-('Ananya Mukhopadhyay',     '9831012345', '2781245903618', '700019', 'Ballygunge Circular Road'),
-('Debashis Sengupta',     '9820056789', '4528196375044', '700034', 'James Long Sarani, Behala'),
+('Ananya Mukhopadhyay',     '9831012345', '278124590361', '700019', 'Ballygunge Circular Road'),
+('Debashis Sengupta',     '9820056789', '452819637504', '700034', 'James Long Sarani, Behala'),
 ('Ritam Bhattacharya',       '9845098765', '936170285441', '700091', 'Salt Lake Sector V'),
 ('Siddharth Deshmukh',     '9876543210', '567890123456', '400053', 'Veera Desai Road, Andheri West'),
 ('Neha Kulkarni',    '9700045678', '789012345678', '400050', 'Hill Road, Bandra West'),
@@ -61,7 +61,7 @@ INSERT INTO customer (name, email, phone_no, aadhaar, pin_code, street) VALUES
 ('Rahul Mehta', 'rahul.mehta@gmail.com', '9820456712', '475120869352', '400053', 'Lokhandwala Complex'),
 ('Neha Sharma', 'neha.sharma@gmail.com', '9892013478', '923847561240', '400050', 'Hill Road'),
 ('Karan Desai', 'karan.desai@gmail.com', '9819876543', '156732480985', '400076', 'Powai Lake Road'),
-('Aditi Verma', 'aditi.verma@gmail.com', '9811023456', '708451926374', '110001', 'Connaught Place');
+('Aditi Verma', 'aditi.verma@gmail.com', '9811023456', '708451926374', '110001', 'Connaught Place'),
 ('Vikram Kapoor', 'vikram.kapoor@gmail.com', '9811122233', '482715936204', '110016', 'Hauz Khas'),
 ('Sneha Malhotra', 'sneha.malhotra@gmail.com', '9811144455', '618294735182', '110075', 'Dwarka Sector 12'),
 ('Arjun Nair', 'arjun.nair@gmail.com', '9822233344', '937152648105', '400053', 'Andheri West'),
