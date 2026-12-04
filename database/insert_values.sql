@@ -21,7 +21,9 @@ INSERT INTO car_model (model, seats, ac, fuel_type, hourly_base_price) VALUES
 ('Tata Nexon EV', 5, TRUE, 'Electric', 480.00),
 ('Hyundai Creta', 5, TRUE, 'Diesel', 550.00),
 ('Toyota Innova Crysta', 7, TRUE, 'Diesel', 620.00),
-('BMW 3 Series Gran Limousine', 5, TRUE, 'Diesel', 700.00);
+('BMW 3 Series Gran Limousine', 5, TRUE, 'Diesel', 700.00),
+('Honda City', 5, TRUE, 'Petrol', 500.00),
+('Tata Punch', 5, TRUE, 'Petrol', 450.00);
 
 
 -- Inserting 1 company owner and 9 private owners with location details
@@ -33,9 +35,11 @@ INSERT INTO car_owner (name, phone, aadhaar_no, pin_code, street) VALUES
 ('Siddharth Deshmukh',     '9876543210', '567890123456', '400053', 'Veera Desai Road, Andheri West'),
 ('Neha Kulkarni',    '9700045678', '789012345678', '400050', 'Hill Road, Bandra West'),
 ('Rohan Joshi',    '9830078901', '890123456789', '400076', 'Central Avenue, Hiranandani Gardens, Powai'),
-('Vikramaditya Malhotra',    '9847023456', '901234567890', '110001', 'Barakhamba Road, Connaught Place');
+('Vikramaditya Malhotra',    '9847023456', '901234567890', '110001', 'Barakhamba Road, Connaught Place'),
+('Meera Iyer', '9822113344', '112233445566', '400050', 'Carter Road, Bandra'),
+('Kabir Chawla', '9810012233', '223344556677', '110016', 'Green Park, New Delhi');
 
--- Inserting 10 cars with registration numbers linked to owners and models
+-- Inserting 12 cars with registration numbers linked to owners and models
 INSERT INTO car (registration_no, model, availability_status,owner_id) VALUES
 ('WB02AP4512', 'Maruti Suzuki Swift Dzire', 'Available', 1), 
 ('MH01DE7890', 'Hyundai Creta', 'Available', 1),      
@@ -46,7 +50,9 @@ INSERT INTO car (registration_no, model, availability_status,owner_id) VALUES
 ('WB04H2310', 'Maruti 800', 'Available', 3), 
 ('WB08M7741', 'Maruti Suzuki Wagon R', 'Available', 4),
 ('MH03CP8812', 'Hyundai Grand i10 Nios', 'Available', 7), 
-('DL03CB5590', 'Tata Nexon EV', 'Available', 8);
+('DL03CB5590', 'Tata Nexon EV', 'Available', 8),
+('DL05AB7711', 'Honda City', 'Available', 1),
+('WB10P4321', 'Tata Punch', 'Available', 2);
 
 
 
@@ -88,7 +94,8 @@ INSERT INTO driver (name, email, phone_no, aadhaar, experience, status, pin_code
 ('Aman Verma', 'aman.verma@gmail.com', '9811024785', '396375480269', 9, 'Available', '110001', 'Connaught Place', 210.00);
 
 
--- Inserting 20 bookings with self-drive and driver-assigned rentals
+-- Inserting 40 bookings across months and car models.
+-- Customers 17-20 intentionally have no bookings for LEFT JOIN practice.
 INSERT INTO bookings
 (customer_id,driver_id,car_id,booking_date,pickup_date,return_date) VALUES
 -- Before Dec 2026 (10 bookings)
@@ -117,10 +124,38 @@ INSERT INTO bookings
 (16,NULL,7,'2026-12-06 09:00:00','2026-12-12 08:00:00','2026-12-18 08:00:00'),
 (2,10,8,'2026-12-07 10:00:00','2026-12-20 08:00:00','2026-12-20 12:00:00'),
 (3,NULL,9,'2026-12-08 09:00:00','2026-12-25 08:00:00','2026-12-25 13:00:00'),
-(1,1,10,'2026-12-09 12:00:00','2027-01-04 08:00:00','2027-01-09 08:00:00');
+(1,1,10,'2026-12-09 12:00:00','2027-01-04 08:00:00','2027-01-09 08:00:00'),
+
+-- Extra September rows: repeated models and a broad duration range
+(1,NULL,1,'2026-09-03 10:00:00','2026-09-05 08:00:00','2026-09-05 12:00:00'),
+(2,2,2,'2026-09-07 11:00:00','2026-09-12 09:00:00','2026-09-14 09:00:00'),
+(3,NULL,10,'2026-09-11 09:00:00','2026-09-15 08:00:00','2026-09-15 18:00:00'),
+(4,3,11,'2026-09-15 12:00:00','2026-09-20 08:00:00','2026-09-22 08:00:00'),
+(5,NULL,1,'2026-09-20 09:00:00','2026-09-24 08:00:00','2026-09-24 10:00:00'),
+(6,5,4,'2026-09-25 10:00:00','2026-09-28 08:00:00','2026-09-30 08:00:00'),
+
+-- Extra October rows
+(7,NULL,1,'2026-10-02 10:00:00','2026-10-04 08:00:00','2026-10-04 12:00:00'),
+(8,6,4,'2026-10-04 11:00:00','2026-10-08 08:00:00','2026-10-10 08:00:00'),
+(9,NULL,2,'2026-10-09 09:00:00','2026-10-12 08:00:00','2026-10-12 20:00:00'),
+(10,7,5,'2026-10-12 12:00:00','2026-10-16 08:00:00','2026-10-18 08:00:00'),
+(11,NULL,11,'2026-10-18 09:00:00','2026-10-21 08:00:00','2026-10-21 14:00:00'),
+(12,8,12,'2026-10-22 10:00:00','2026-10-26 08:00:00','2026-10-28 08:00:00'),
+
+-- Extra November rows
+(13,NULL,1,'2026-11-02 10:00:00','2026-11-05 08:00:00','2026-11-05 12:00:00'),
+(14,9,4,'2026-11-04 11:00:00','2026-11-08 08:00:00','2026-11-10 08:00:00'),
+(15,NULL,2,'2026-11-09 09:00:00','2026-11-12 08:00:00','2026-11-12 20:00:00'),
+(16,10,5,'2026-11-12 12:00:00','2026-11-16 08:00:00','2026-11-18 08:00:00'),
+
+-- Extra December rows include bookings overlapping the Dec 10-25 test period
+(1,NULL,1,'2026-12-01 09:00:00','2026-12-09 08:00:00','2026-12-12 08:00:00'),
+(2,2,4,'2026-12-02 10:00:00','2026-12-15 08:00:00','2026-12-17 08:00:00'),
+(3,NULL,2,'2026-12-03 11:00:00','2026-12-08 08:00:00','2026-12-11 08:00:00'),
+(4,3,10,'2026-12-04 12:00:00','2026-12-22 08:00:00','2026-12-26 08:00:00');
 
 
--- Inserting 20 payment records with mixed methods and statuses
+-- Inserting one payment record per booking with mixed methods and statuses
 INSERT INTO payment (booking_id,payment_date,amount, payment_method,payment_status)
 SELECT
     payment_data.booking_id,
@@ -130,19 +165,15 @@ SELECT
         ELSE b.return_date
     END AS payment_date,
 
-    CASE
-        WHEN d.hourly_rate IS NULL THEN
-            m.hourly_base_price *
-            (
-                5 * EXTRACT(DAY FROM (b.return_date - b.pickup_date))
-                + EXTRACT(HOUR FROM (b.return_date - b.pickup_date))
-            )
-        ELSE
-            (d.hourly_rate + m.hourly_base_price) *
-            (
-                5 * EXTRACT(DAY FROM (b.return_date - b.pickup_date))
-                + EXTRACT(HOUR FROM (b.return_date - b.pickup_date))
-            )
+    ROUND(
+        (
+            m.hourly_base_price + COALESCE(d.hourly_rate, 0)
+        ) * EXTRACT(EPOCH FROM (b.return_date - b.pickup_date)) / 3600,
+        2
+    ) + CASE
+        -- Intentional discrepancies for practicing payment comparisons.
+        WHEN payment_data.booking_id IN (5, 15, 25, 35) THEN 100.00
+        ELSE 0.00
     END AS amount,
 
     payment_data.payment_method,
@@ -170,7 +201,27 @@ FROM
     (17,'UPI','Pending'),
     (18,'debit card','Successful'),
     (19,'Cash','Pending'),
-    (20,'credit card','Pending')
+    (20,'credit card','Pending'),
+    (21,'UPI','Successful'),
+    (22,'credit card','Successful'),
+    (23,'debit card','Successful'),
+    (24,'UPI','Pending'),
+    (25,'Cash','Successful'),
+    (26,'credit card','Pending'),
+    (27,'UPI','Successful'),
+    (28,'debit card','Successful'),
+    (29,'Cash','Pending'),
+    (30,'credit card','Successful'),
+    (31,'UPI','Successful'),
+    (32,'debit card','Pending'),
+    (33,'UPI','Successful'),
+    (34,'credit card','Pending'),
+    (35,'Cash','Successful'),
+    (36,'debit card','Pending'),
+    (37,'UPI','Successful'),
+    (38,'credit card','Successful'),
+    (39,'Cash','Pending'),
+    (40,'debit card','Successful')
 
 ) AS payment_data
 (
