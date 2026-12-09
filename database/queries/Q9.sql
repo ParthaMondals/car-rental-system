@@ -1,14 +1,18 @@
---List the customers who have rented cars of every fuel type available in the fleet.
-SELECT
-    c.name,
-    fuel_type
-FROM
-    car_model
-    NATURAL JOIN car
-    NATURAL JOIN bookings b
-    NATURAL JOIN customer c
-WHERE
-    car_model.fuel_type = 'Electric'
-    OR car_model.fuel_type = 'Petrol'
-    OR car_model.fuel_type = 'Diesel'
-    -- us case
+-- Query 9: List the customers whose total payments exceed the average total payment per
+-- customer.
+
+select c.customer_id,c.name,sum(p.amount) as total_payment
+from bookings b
+natural join customer c
+natural join payment p
+group by c.customer_id
+having sum(p.amount) > (select avg(total_payment)
+from (
+select c.customer_id,sum(p.amount) as total_payment
+from bookings b
+natural join customer c
+natural join payment p
+group by c.customer_id
+order by c.customer_id
+))
+order by c.customer_id
