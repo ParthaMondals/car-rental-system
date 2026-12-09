@@ -1,17 +1,4 @@
--- Find the bookings whose rental period is longer than the average rental period of all bookings of the same car model.
-
--- # average rental period of all booking of each car
-/*
-SELECT
-    car_id,
-    AVG(bookings.return_date - bookings.pickup_date) AS avg_rental_period
-FROM
-    bookings
-GROUP BY
-    car_id
-ORDER BY
-    car_id
-*/
+-- Query 5: -- Find the bookings whose rental period is longer than the average rental period of all bookings of the same car model.
 
 SELECT
     bookings.booking_id,
