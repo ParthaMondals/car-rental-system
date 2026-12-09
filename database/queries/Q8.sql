@@ -1,21 +1,8 @@
--- Display the rental revenue for each month together with the cumulative revenue up to that month.
-SELECT
-    DATE_TRUNC('month', booking_date) AS MONTH,
-    SUM(amount) AS revinue
-FROM
-    (
-        SELECT
-            car.car_id,
-            car.model,
-            bookings.booking_id,
-            payment.amount,
-            bookings.booking_date
-        FROM
-            bookings
-            NATURAL JOIN payment
-            NATURAL JOIN car
-        ORDER BY
-            car_id
-    ) AS t1
-GROUP BY
-    (MONTH)
+-- Query 8. List the customers who have rented cars of every fuel type available in the fleet.
+select cs.name,count(distinct m.fuel_type)
+from bookings b
+natural join car c
+natural join car_model m 
+natural join customer cs
+group by cs.name
+having count(distinct m.fuel_type) =3
