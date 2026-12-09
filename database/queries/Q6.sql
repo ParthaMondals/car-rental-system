@@ -1,36 +1,8 @@
--- calculate per model average booking amount 
-
-/*
--- avg booking amount per car
-SELECT
-    car_id,
-    AVG(payment.amount) avg_amount
-FROM
-    bookings
-    NATURAL JOIN payment
-GROUP BY
-    car_id
-ORDER BY
-    car_id
-*/
-
--- avg per model 
-SELECT
-    car.model,
-    AVG(avg_amount)
-FROM
-    car
-    NATURAL JOIN (
-        SELECT
-            car_id,
-            AVG(payment.amount) avg_amount
-        FROM
-            bookings
-            NATURAL JOIN payment
-        GROUP BY
-            car_id
-        ORDER BY
-            car_id
-    )
-GROUP BY
-    car.model
+-- Query 6 
+-- Incomplete hai: Display the three most frequently booked car models in each month.
+select EXTRACT(MONTH FROM (b.booking_date)) as month,m.model,count(*)
+from bookings b
+natural join car c 
+natural join car_model m
+group by m.model,EXTRACT(MONTH FROM (b.booking_date))
+order by month desc
