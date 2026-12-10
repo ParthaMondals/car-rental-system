@@ -98,50 +98,47 @@ car_id | registration_no |            model            | availability_status | o
 #### SQL
 
 ```sql
--- List every customer with the number of bookings they have made, including customers who have never made a booking.
--- use case ..........
+-- Query 3: List every customer with the number of bookings they have made, including customers who have never made a booking.
 SELECT
-    customer_id,
-    customer.name,
-    COUNT(*) AS booking_count
+    c.customer_id,
+    c.name,
+    count(b.booking_id)
 FROM
-    bookings
-    NATURAL JOIN customer
+    customer c
+    LEFT JOIN bookings b ON c.customer_id = b.customer_id
 GROUP BY
-    (customer_id, name)
+    c.customer_id,
+    b.customer_id
 ORDER BY
-    customer_id
-    -- UNION
-    -- SELECT customer_id,
-    --     customer.name,
-    --     0 AS booking_count
-    -- FROM customer
-    -- GROUP BY (customer_id, name)
-    -- ORDER BY customer_id
+    c.customer_id
 ```
 
 #### Output
 
 ```text
-customer_id |       name        | booking_count 
--------------+-------------------+---------------
-           1 | Arijit Sen        |             5
-           2 | Sohini Chatterjee |             4
-           3 | Ritwick Ghosh     |             4
-           4 | Priyanka Dutta    |             3
-           5 | Anirban Mukherjee |             2
-           6 | Madhurima Roy     |             2
-           7 | Rahul Mehta       |             2
-           8 | Neha Sharma       |             2
-           9 | Karan Desai       |             2
-          10 | Aditi Verma       |             2
-          11 | Vikram Kapoor     |             2
-          12 | Sneha Malhotra    |             2
-          13 | Arjun Nair        |             2
-          14 | Pooja Menon       |             2
-          15 | Sourav Banerjee   |             2
-          16 | Riya Sen          |             2
-(16 rows)
+customer_id |       name        | count 
+-------------+-------------------+-------
+           1 | Arijit Sen        |     5
+           2 | Sohini Chatterjee |     4
+           3 | Ritwick Ghosh     |     4
+           4 | Priyanka Dutta    |     3
+           5 | Anirban Mukherjee |     2
+           6 | Madhurima Roy     |     2
+           7 | Rahul Mehta       |     2
+           8 | Neha Sharma       |     2
+           9 | Karan Desai       |     2
+          10 | Aditi Verma       |     2
+          11 | Vikram Kapoor     |     2
+          12 | Sneha Malhotra    |     2
+          13 | Arjun Nair        |     2
+          14 | Pooja Menon       |     2
+          15 | Sourav Banerjee   |     2
+          16 | Riya Sen          |     2
+          17 | Abhishek Das      |     0
+          18 | Ananya Roy        |     0
+          19 | Rohan Gupta       |     0
+          20 | Ishita Bose       |     0
+(20 rows)
 ```
 
 ### Q4: For each car model, display the total rental revenue earned, showing only the models whose revenue exceeds ₹10,000
@@ -149,7 +146,23 @@ customer_id |       name        | booking_count
 #### SQL
 
 ```sql
--- For each car model, display the total rental revenue earned, showing only the models whose revenue exceeds ₹10,000.
+-- Query 4: For each car model, display the total rental revenue earned, showing only the models whose revenue exceeds ₹10,000.
+SELECT
+    m.model,
+    sum(p.amount) AS revenue
+FROM
+    bookings b
+    NATURAL JOIN car c
+    NATURAL JOIN car_model m
+    NATURAL JOIN payment p
+GROUP BY
+    m.model
+HAVING
+    sum(p.amount) > 10000
+
+
+-- For each car "model" or by model it means each different car.
+/*
 SELECT
     car_id,
     model,
@@ -172,40 +185,25 @@ GROUP BY
     (car_id, model, amount)
 HAVING
     amount > 10000
+*/
 ```
 
 #### Output
 
 ```text
-car_id |            model            | total_revinue 
---------+-----------------------------+---------------
-      7 | Maruti 800                  |      43200.00
-     10 | Tata Nexon EV               |      94320.00
-      8 | Maruti Suzuki Wagon R       |      51840.00
-      3 | Toyota Innova Crysta        |      40320.00
-      2 | Hyundai Creta               |      56160.00
-      4 | Maruti Suzuki Swift Dzire   |      30720.00
-      4 | Maruti Suzuki Swift Dzire   |      31680.00
-      5 | Hyundai Creta               |      36480.00
-      6 | BMW 3 Series Gran Limousine |     112800.00
-      5 | Hyundai Creta               |      37440.00
-     12 | Tata Punch                  |      29760.00
-     11 | Honda City                  |      31680.00
-      2 | Hyundai Creta               |      39600.00
-     10 | Tata Nexon EV               |      79200.00
-      4 | Maruti Suzuki Swift Dzire   |      28560.00
-      4 | Maruti Suzuki Swift Dzire   |      69600.00
-      2 | Hyundai Creta               |      79200.00
-      5 | Hyundai Creta               |      66100.00
-      9 | Hyundai Grand i10 Nios      |      36480.00
-      7 | Maruti 800                  |      28800.00
-      2 | Hyundai Creta               |      36960.00
-      3 | Toyota Innova Crysta        |      29760.00
-      1 | Maruti Suzuki Swift Dzire   |      30240.00
-      4 | Maruti Suzuki Swift Dzire   |      29760.00
-     10 | Tata Nexon EV               |      61440.00
-      4 | Maruti Suzuki Swift Dzire   |      56640.00
-(26 rows)
+model            |  revenue  
+-----------------------------+-----------
+ Hyundai Creta               | 370840.00
+ Tata Nexon EV               | 239760.00
+ Maruti 800                  |  72000.00
+ BMW 3 Series Gran Limousine | 117550.00
+ Maruti Suzuki Wagon R       |  54040.00
+ Hyundai Grand i10 Nios      |  38380.00
+ Tata Punch                  |  29760.00
+ Toyota Innova Crysta        |  70080.00
+ Maruti Suzuki Swift Dzire   | 289720.00
+ Honda City                  |  34680.00
+(10 rows)
 ```
 
 ### Q5: Find the bookings whose rental period is longer than the average rental period of all bookings of the same car model
@@ -213,20 +211,7 @@ car_id |            model            | total_revinue
 #### SQL
 
 ```sql
--- Find the bookings whose rental period is longer than the average rental period of all bookings of the same car model.
-
--- # average rental period of all booking of each car
-/*
-SELECT
-    car_id,
-    AVG(bookings.return_date - bookings.pickup_date) AS avg_rental_period
-FROM
-    bookings
-GROUP BY
-    car_id
-ORDER BY
-    car_id
-*/
+-- Query 5: -- Find the bookings whose rental period is longer than the average rental period of all bookings of the same car model.
 
 SELECT
     bookings.booking_id,
@@ -295,210 +280,181 @@ booking_id | car_id | rental_period | avg_rental_period | is_gt_avg_rental_perio
 (40 rows)
 ```
 
-### Q6: calculate per model average booking amount
+### Q6: Display the three most frequently booked car models in each month
 
 #### SQL
 
 ```sql
--- calculate per model average booking amount 
-
-/*
--- avg booking amount per car
+-- Query 6: Display the three most frequently booked car models in each month.
 SELECT
-    car_id,
-    AVG(payment.amount) avg_amount
-FROM
-    bookings
-    NATURAL JOIN payment
-GROUP BY
-    car_id
-ORDER BY
-    car_id
-*/
-
--- avg per model 
-SELECT
-    car.model,
-    AVG(avg_amount)
-FROM
-    car
-    NATURAL JOIN (
-        SELECT
-            car_id,
-            AVG(payment.amount) avg_amount
+    EXTRACT(
+        MONTH
         FROM
-            bookings
-            NATURAL JOIN payment
-        GROUP BY
-            car_id
-        ORDER BY
-            car_id
-    )
-GROUP BY
-    car.model
-```
-
-#### Output
-
-```text
-model            |          avg           
------------------------------+------------------------
- Hyundai Grand i10 Nios      | 19190.0000000000000000
- Tata Punch                  |     29760.000000000000
- Hyundai Creta               |     36970.833333333334
- Tata Nexon EV               |     59940.000000000000
- Maruti 800                  |     36000.000000000000
- Toyota Innova Crysta        |     35040.000000000000
- Maruti Suzuki Swift Dzire   | 23634.2857142857142857
- Honda City                  | 17340.0000000000000000
- BMW 3 Series Gran Limousine |     58775.000000000000
- Maruti Suzuki Wagon R       |     27020.000000000000
-(10 rows)
-```
-
-### Q7: Display the three most frequently booked car models in each month
-
-#### SQL
-
-```sql
---Display the three most frequently booked car models in each month.
-SELECT
-    DATE_TRUNC('month', booking_date) AS MONTH,
-    COUNT(*) AS total_booking
+            b.booking_date
+    ) AS MONTH,
+    m.model,
+    count(*)
 FROM
-    bookings -- inside car extraction
-    NATURAL JOIN car
+    bookings b
+    NATURAL JOIN car c
+    NATURAL JOIN car_model m
 GROUP BY
-    MONTH
+    m.model,
+    EXTRACT(
+        MONTH
+        FROM
+            b.booking_date
+    )
+ORDER BY
+    MONTH DESC
 ```
 
 #### Output
 
 ```text
-month        | total_booking 
----------------------+---------------
- 2026-11-01 00:00:00 |             8
- 2026-09-01 00:00:00 |             8
- 2026-10-01 00:00:00 |            10
- 2026-12-01 00:00:00 |            14
-(4 rows)
+month |            model            | count 
+-------+-----------------------------+-------
+    12 | BMW 3 Series Gran Limousine |     1
+    12 | Hyundai Creta               |     3
+    12 | Hyundai Grand i10 Nios      |     1
+    12 | Maruti 800                  |     1
+    12 | Maruti Suzuki Swift Dzire   |     4
+    12 | Maruti Suzuki Wagon R       |     1
+    12 | Tata Nexon EV               |     2
+    12 | Toyota Innova Crysta        |     1
+    11 | Hyundai Creta               |     2
+    11 | Hyundai Grand i10 Nios      |     1
+    11 | Maruti 800                  |     1
+    11 | Maruti Suzuki Swift Dzire   |     2
+    11 | Maruti Suzuki Wagon R       |     1
+    11 | Tata Nexon EV               |     1
+    10 | BMW 3 Series Gran Limousine |     1
+    10 | Honda City                  |     1
+    10 | Hyundai Creta               |     3
+    10 | Maruti Suzuki Swift Dzire   |     3
+    10 | Tata Punch                  |     1
+    10 | Toyota Innova Crysta        |     1
+     9 | Honda City                  |     1
+     9 | Hyundai Creta               |     2
+     9 | Maruti Suzuki Swift Dzire   |     4
+     9 | Tata Nexon EV               |     1
+(24 rows)
 ```
 
-### Q8: Display the rental revenue for each month together with the cumulative revenue up to that month
+### Q7: Display the rental revenue for each month together with the cumulative revenue up to that month
 
 #### SQL
 
 ```sql
--- Display the rental revenue for each month together with the cumulative revenue up to that month.
+-- Query 7. Display the rental revenue for each month together with the cumulative revenue up to that month.
 SELECT
-    DATE_TRUNC('month', booking_date) AS MONTH,
-    SUM(amount) AS revinue
+    MONTH,
+    rental_revenue,
+    sum(rental_revenue) OVER (
+        ORDER BY
+            MONTH
+    ) AS cumulative_revenue
 FROM
     (
         SELECT
-            car.car_id,
-            car.model,
-            bookings.booking_id,
-            payment.amount,
-            bookings.booking_date
+            EXTRACT(
+                MONTH
+                FROM
+                    (b.booking_date)
+            ) AS MONTH,
+            sum(p.amount) AS rental_revenue
         FROM
-            bookings
-            NATURAL JOIN payment
-            NATURAL JOIN car
-        ORDER BY
-            car_id
-    ) AS t1
-GROUP BY
-    (MONTH)
+            bookings b
+            NATURAL JOIN payment p
+        GROUP BY
+            EXTRACT(
+                MONTH
+                FROM
+                    (b.booking_date)
+            )
+    )
 ```
 
 #### Output
 
 ```text
-month        |  revinue  
----------------------+-----------
- 2026-11-01 00:00:00 | 287980.00
- 2026-09-01 00:00:00 | 188620.00
- 2026-10-01 00:00:00 | 227310.00
- 2026-12-01 00:00:00 | 612900.00
+month | rental_revenue | cumulative_revenue 
+-------+----------------+--------------------
+     9 |      188620.00 |          188620.00
+    10 |      227310.00 |          415930.00
+    11 |      287980.00 |          703910.00
+    12 |      612900.00 |         1316810.00
 (4 rows)
 ```
 
-### Q9: List the customers who have rented cars of every fuel type available in the fleet
+### Q8: List the customers who have rented cars of every fuel type available in the fleet
 
 #### SQL
 
 ```sql
---List the customers who have rented cars of every fuel type available in the fleet.
+-- Query 8. List the customers who have rented cars of every fuel type available in the fleet.
 SELECT
-    c.name,
-    fuel_type
+    cs.name,
+    count(DISTINCT m.fuel_type)
 FROM
-    car_model
-    NATURAL JOIN car
-    NATURAL JOIN bookings b
-    NATURAL JOIN customer c
-WHERE
-    car_model.fuel_type = 'Electric'
-    OR car_model.fuel_type = 'Petrol'
-    OR car_model.fuel_type = 'Diesel'
-    -- us case
+    bookings b
+    NATURAL JOIN car c
+    NATURAL JOIN car_model m
+    NATURAL JOIN customer cs
+GROUP BY
+    cs.name
+HAVING
+    count(DISTINCT m.fuel_type) = 3
 ```
 
 #### Output
 
 ```text
-name        | fuel_type 
--------------------+-----------
- Arijit Sen        | Petrol
- Sohini Chatterjee | Diesel
- Ritwick Ghosh     | Diesel
- Priyanka Dutta    | Petrol
- Anirban Mukherjee | Diesel
- Arijit Sen        | Diesel
- Madhurima Roy     | Petrol
- Rahul Mehta       | Petrol
- Neha Sharma       | Petrol
- Karan Desai       | Electric
- Aditi Verma       | Petrol
- Vikram Kapoor     | Diesel
- Sneha Malhotra    | Diesel
- Arjun Nair        | Petrol
- Pooja Menon       | Diesel
- Sourav Banerjee   | Diesel
- Riya Sen          | Petrol
- Sohini Chatterjee | Petrol
- Ritwick Ghosh     | Petrol
- Arijit Sen        | Electric
- Arijit Sen        | Petrol
- Sohini Chatterjee | Diesel
- Ritwick Ghosh     | Electric
- Priyanka Dutta    | Petrol
- Anirban Mukherjee | Petrol
- Madhurima Roy     | Petrol
- Rahul Mehta       | Petrol
- Neha Sharma       | Petrol
- Karan Desai       | Diesel
- Aditi Verma       | Diesel
- Vikram Kapoor     | Petrol
- Sneha Malhotra    | Petrol
- Arjun Nair        | Petrol
- Pooja Menon       | Petrol
- Sourav Banerjee   | Diesel
- Riya Sen          | Diesel
- Arijit Sen        | Petrol
- Sohini Chatterjee | Petrol
- Ritwick Ghosh     | Diesel
- Priyanka Dutta    | Electric
-(40 rows)
+name      | count 
+---------------+-------
+ Arijit Sen    |     3
+ Ritwick Ghosh |     3
+(2 rows)
 ```
 
-### Q10: List the customers whose total payments exceed the average total payment per customer
+### Q9: List the customers whose total payments exceed the average total payment per customer
 
 #### SQL
 
 ```sql
--- List the customers whose total payments exceed the average total payment per customer.
+-- Query 9: List the customers whose total payments exceed the average total payment per customer.
+SELECT
+    c.customer_id,
+    c.name,
+    sum(p.amount) AS total_payment
+FROM
+    bookings b
+    NATURAL JOIN customer c
+    NATURAL JOIN payment p
+GROUP BY
+    c.customer_id
+HAVING
+    sum(p.amount) > (
+        SELECT
+            avg(total_payment)
+        FROM
+            (
+                SELECT
+                    c.customer_id,
+                    sum(p.amount) AS total_payment
+                FROM
+                    bookings b
+                    NATURAL JOIN customer c
+                    NATURAL JOIN payment p
+                GROUP BY
+                    c.customer_id
+                ORDER BY
+                    c.customer_id
+            )
+    )
+ORDER BY
+    c.customer_id
+
 /*
 -- average total payment per customer.
 SELECT
@@ -523,7 +479,7 @@ GROUP BY
 ORDER BY
     bookings.customer_id
 */
-
+/*
 -- total payments exceed the average total payment
 SELECT
     customer_id,
@@ -556,28 +512,35 @@ FROM
         ORDER BY
             bookings.customer_id
     )
+
+*/
 ```
 
 #### Output
 
 ```text
-customer_id |       name        |      avg_payment      | total_payment 
--------------+-------------------+-----------------------+---------------
-           1 | Arijit Sen        |    23894.000000000000 |     119470.00
-           2 | Sohini Chatterjee |    37270.000000000000 |     149080.00
-           3 | Ritwick Ghosh     |    21655.000000000000 |      86620.00
-           4 | Priyanka Dutta    |    54240.000000000000 |     162720.00
-           5 | Anirban Mukherjee | 3270.0000000000000000 |       6540.00
-           6 | Madhurima Roy     |    29280.000000000000 |      58560.00
-           7 | Rahul Mehta       |    26760.000000000000 |      53520.00
-           8 | Neha Sharma       |    32520.000000000000 |      65040.00
-           9 | Karan Desai       |    50460.000000000000 |     100920.00
-          10 | Aditi Verma       |    20190.000000000000 |      40380.00
-          11 | Vikram Kapoor     |    29580.000000000000 |      59160.00
-          12 | Sneha Malhotra    |    29760.000000000000 |      59520.00
-          13 | Arjun Nair        |    29160.000000000000 |      58320.00
-          14 | Pooja Menon       |    48890.000000000000 |      97780.00
-          15 | Sourav Banerjee   |    59750.000000000000 |     119500.00
-          16 | Riya Sen          |    39840.000000000000 |      79680.00
-(16 rows)
+customer_id |       name        | total_payment 
+-------------+-------------------+---------------
+           1 | Arijit Sen        |     119470.00
+           2 | Sohini Chatterjee |     149080.00
+           3 | Ritwick Ghosh     |      86620.00
+           4 | Priyanka Dutta    |     162720.00
+           9 | Karan Desai       |     100920.00
+          14 | Pooja Menon       |      97780.00
+          15 | Sourav Banerjee   |     119500.00
+(7 rows)
+```
+
+### Q10: Find the bookings whose recorded payment does not match the charge calculated from the number of rental days and the car's daily rate
+
+#### SQL
+
+```sql
+-- No executable SQL was captured for this query.
+```
+
+#### Output
+
+```text
+(No output was captured for this query.)
 ```
