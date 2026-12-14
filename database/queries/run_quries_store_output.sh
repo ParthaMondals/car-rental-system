@@ -1,6 +1,8 @@
+#!/bin/bash
+
 USER=postgres
 DB=car_rental
-PGPASSWORD=password
+export PGPASSWORD=password
 
 
 for i in Q*.sql ; do

@@ -287,58 +287,72 @@ booking_id | car_id | rental_period | avg_rental_period | is_gt_avg_rental_perio
 ```sql
 -- Query 6: Display the three most frequently booked car models in each month.
 SELECT
-    EXTRACT(
-        MONTH
-        FROM
-            b.booking_date
-    ) AS MONTH,
-    m.model,
-    count(*)
+    *
 FROM
-    bookings b
-    NATURAL JOIN car c
-    NATURAL JOIN car_model m
-GROUP BY
-    m.model,
-    EXTRACT(
-        MONTH
+    (
+        SELECT
+            EXTRACT(
+                MONTH
+                FROM
+                    B.BOOKING_DATE
+            ) AS MONTH,
+            M.MODEL,
+            COUNT(*) AS FREQUENCY,
+            RANK() OVER (
+                PARTITION BY
+                    EXTRACT(
+                        MONTH
+                        FROM
+                            B.BOOKING_DATE
+                    )
+                ORDER BY
+                    COUNT(*) DESC
+            ) AS RANK_NO
         FROM
-            b.booking_date
+            BOOKINGS B
+            NATURAL JOIN CAR C
+            NATURAL JOIN CAR_MODEL M
+        GROUP BY
+            M.MODEL,
+            EXTRACT(
+                MONTH
+                FROM
+                    B.BOOKING_DATE
+            )
     )
+WHERE
+    RANK_NO <= 3
 ORDER BY
-    MONTH DESC
+    MONTH DESC,
+    RANK_NO
+
 ```
 
 #### Output
 
 ```text
-month |            model            | count 
--------+-----------------------------+-------
-    12 | BMW 3 Series Gran Limousine |     1
-    12 | Hyundai Creta               |     3
-    12 | Hyundai Grand i10 Nios      |     1
-    12 | Maruti 800                  |     1
-    12 | Maruti Suzuki Swift Dzire   |     4
-    12 | Maruti Suzuki Wagon R       |     1
-    12 | Tata Nexon EV               |     2
-    12 | Toyota Innova Crysta        |     1
-    11 | Hyundai Creta               |     2
-    11 | Hyundai Grand i10 Nios      |     1
-    11 | Maruti 800                  |     1
-    11 | Maruti Suzuki Swift Dzire   |     2
-    11 | Maruti Suzuki Wagon R       |     1
-    11 | Tata Nexon EV               |     1
-    10 | BMW 3 Series Gran Limousine |     1
-    10 | Honda City                  |     1
-    10 | Hyundai Creta               |     3
-    10 | Maruti Suzuki Swift Dzire   |     3
-    10 | Tata Punch                  |     1
-    10 | Toyota Innova Crysta        |     1
-     9 | Honda City                  |     1
-     9 | Hyundai Creta               |     2
-     9 | Maruti Suzuki Swift Dzire   |     4
-     9 | Tata Nexon EV               |     1
-(24 rows)
+ month |            model            | frequency | rank_no 
+-------+-----------------------------+-----------+---------
+    12 | Maruti Suzuki Swift Dzire   |         4 |       1
+    12 | Hyundai Creta               |         3 |       2
+    12 | Tata Nexon EV               |         2 |       3
+    11 | Hyundai Creta               |         2 |       1
+    11 | Maruti Suzuki Swift Dzire   |         2 |       1
+    11 | Maruti Suzuki Wagon R       |         1 |       3
+    11 | Maruti 800                  |         1 |       3
+    11 | Hyundai Grand i10 Nios      |         1 |       3
+    11 | Tata Nexon EV               |         1 |       3
+    10 | Maruti Suzuki Swift Dzire   |         3 |       1
+    10 | Hyundai Creta               |         3 |       1
+    10 | BMW 3 Series Gran Limousine |         1 |       3
+    10 | Tata Punch                  |         1 |       3
+    10 | Toyota Innova Crysta        |         1 |       3
+    10 | Honda City                  |         1 |       3
+     9 | Maruti Suzuki Swift Dzire   |         4 |       1
+     9 | Hyundai Creta               |         2 |       2
+     9 | Tata Nexon EV               |         1 |       3
+     9 | Honda City                  |         1 |       3
+(19 rows)
 ```
 
 ### Q7: Display the rental revenue for each month together with the cumulative revenue up to that month
