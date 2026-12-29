@@ -263,7 +263,7 @@ CAR\_MODEL (model, seats, ac, fuel\_type, base\_price)
 
 The BOOKING schema has been derived from the BOOKS relation in the ER diagram.
 
-BOOKING (booking\_id, customer\_id, driver\_id, car\_id, booking\_date, pickup\_date, return\_date, radius)
+BOOKING (booking\_id, customer\_id, driver\_id, car\_id, booking\_date, pickup\_date, return\_date)
 
 - **booking\_id:** PRIMARY KEY, NOT NULL  
 - **customer\_id:** FOREIGN KEY, NOT NULL  
@@ -277,7 +277,7 @@ BOOKING (booking\_id, customer\_id, driver\_id, car\_id, booking\_date, pickup\_
 
 ### Functional Dependencies (FDs)
 
-- booking\_id → { customer\_id, driver\_id, car\_id, booking\_date, pickup\_date, return\_date, radius }
+- booking\_id → { customer\_id, driver\_id, car\_id, booking\_date, pickup\_date, return\_date}
 
 > **Note:** Here, driver\_id is NULLABLE. If a customer can choose to self-drive, driver\_id must be optional.
 
