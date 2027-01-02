@@ -1,3 +1,4 @@
+-- Active: 1797341020078@@1localhost@5432
 --Display the details of every booking made in the current month, showing the customer's name, the car's registration number and model, and the pickup and return dates.
 SELECT
     customer.name,

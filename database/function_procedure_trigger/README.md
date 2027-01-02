@@ -17,11 +17,74 @@ Use the function in a query that lists every completed booking with:
 
 ```sql
 
+-- Active: 1797341020078@@1localhost@5432
+CREATE OR REPLACE FUNCTION rental_charge(p_booking_id INTEGER)
+RETURNS NUMERIC(10, 2)
+LANGUAGE SQL
+AS $$
+    SELECT (
+        EXTRACT(EPOCH FROM (b.return_date - b.pickup_date)) / 86400
+    ) * (
+        m.hourly_base_price
+        + CASE
+            WHEN b.driver_id IS NOT NULL THEN 500
+            ELSE 0
+        END
+    )
+    FROM bookings b
+    JOIN car c ON c.car_id = b.car_id
+    JOIN car_model m ON m.model = c.model
+    WHERE b.booking_id = p_booking_id;
+$$;
+
+SELECT
+    b.booking_id,
+    c.name AS customer_name,
+    rental_charge(b.booking_id) AS rental_charge,
+    CASE
+        WHEN p.payment_status = 'Successful' THEN p.amount
+        ELSE 0.00
+    END AS amount_paid
+FROM bookings b
+JOIN customer c ON c.customer_id = b.customer_id
+LEFT JOIN payment p ON p.booking_id = b.booking_id
+WHERE p.payment_status = 'Successful'
+ORDER BY b.booking_id;
+
 ```
 
 #### Output
 
 ```txt
+
+CREATE FUNCTION
+ booking_id |   customer_name   |       rental_charge        | amount_paid
+------------+-------------------+----------------------------+-------------
+          1 | Arijit Sen        | 230.0000000000000000000000 |     3600.00
+          2 | Sohini Chatterjee |    3300.000000000000000000 |    79200.00
+          3 | Ritwick Ghosh     |    2240.000000000000000000 |    40320.00
+          4 | Priyanka Dutta    |    4600.000000000000000000 |    69600.00
+          6 | Arijit Sen        | 249.9999999999999999960000 |     4750.00
+          7 | Madhurima Roy     |    1200.000000000000000000 |    28800.00
+          8 | Rahul Mehta       |    3360.000000000000000000 |    51840.00
+         10 | Karan Desai       |    5880.000000000000000000 |    94320.00
+         11 | Aditi Verma       | 122.5000000000000000014000 |     2940.00
+         13 | Sneha Malhotra    |    1240.000000000000000000 |    29760.00
+         18 | Sohini Chatterjee | 140.0000000000000000028000 |     2200.00
+         21 | Arijit Sen        |  70.0000000000000000014000 |     1680.00
+         22 | Sohini Chatterjee |    2100.000000000000000000 |    36960.00
+         23 | Ritwick Ghosh     | 200.0000000000000000016000 |     4800.00
+         25 | Anirban Mukherjee |  34.9999999999999999986000 |      940.00
+         27 | Rahul Mehta       |  70.0000000000000000014000 |     1680.00
+         28 | Neha Sharma       |    1840.000000000000000000 |    28560.00
+         30 | Aditi Verma       |    2100.000000000000000000 |    37440.00
+         31 | Vikram Kapoor     | 125.0000000000000000000000 |     3000.00
+         33 | Arjun Nair        |  70.0000000000000000014000 |     1680.00
+         35 | Sourav Banerjee   | 275.0000000000000000000000 |     6700.00
+         37 | Arijit Sen        |    1260.000000000000000000 |    30240.00
+         38 | Sohini Chatterjee |    1840.000000000000000000 |    30720.00
+         40 | Priyanka Dutta    |    3920.000000000000000000 |    61440.00
+(24 rows)
 
 ```
 
@@ -38,11 +101,78 @@ Take care over the order of the steps. Explain why the amount is stored in the p
 
 ```sql
 
+CREATE OR REPLACE PROCEDURE return_car(
+    p_booking_id INTEGER,
+    p_payment_method VARCHAR(30)
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    charge NUMERIC(10, 2);
+BEGIN
+    UPDATE bookings
+    SET return_date = CURRENT_TIMESTAMP
+    WHERE booking_id = p_booking_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Booking % does not exist', p_booking_id;
+    END IF;
+
+    charge = rental_charge(p_booking_id);
+
+    -- A booking has at most one payment row, so settle that row if it exists.
+    INSERT INTO payment (
+        booking_id,
+        payment_date,
+        amount,
+        payment_method,
+        payment_status
+    )
+    VALUES (
+        p_booking_id,
+        CURRENT_TIMESTAMP,
+        charge,
+        p_payment_method,
+        'Successful'
+    )
+    ON CONFLICT (booking_id) DO UPDATE
+    SET payment_date = EXCLUDED.payment_date,
+        amount = EXCLUDED.amount,
+        payment_method = EXCLUDED.payment_method,
+        payment_status = EXCLUDED.payment_status;
+END;
+$$;
+
 ```
 
 #### Output
 
 ```txt
+
+CREATE PROCEDURE
+ booking_id | customer_id | driver_id | car_id |    booking_date     |     pickup_date     |     return_date
+------------+-------------+-----------+--------+---------------------+---------------------+---------------------
+          5 |           5 |           |      5 | 2026-10-15 09:00:00 | 2026-10-18 08:00:00 | 2026-10-18 18:00:00
+(1 row)
+
+ payment_id | booking_id |    payment_date     | amount  | payment_method | payment_status
+------------+------------+---------------------+---------+----------------+----------------
+          5 |          5 | 2026-10-18 18:00:00 | 5600.00 | Cash           | Pending
+(1 row)
+
+BEGIN
+CALL
+ booking_id | customer_id | driver_id | car_id |    booking_date     |     pickup_date     |        return_date
+------------+-------------+-----------+--------+---------------------+---------------------+---------------------------
+          5 |           5 |           |      5 | 2026-10-15 09:00:00 | 2026-10-18 08:00:00 | 2027-01-02 11:39:08.46769
+(1 row)
+
+ payment_id | booking_id |       payment_date        |  amount  | payment_method | payment_status
+------------+------------+---------------------------+----------+----------------+----------------
+          5 |          5 | 2027-01-02 11:39:08.46769 | 41883.70 | Cash           | Successful
+(1 row)
+
+ROLLBACK
 
 ```
 

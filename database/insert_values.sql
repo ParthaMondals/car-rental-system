@@ -9,7 +9,7 @@ INSERT INTO pincodes (pin_code, city, state) VALUES
 ('400076', 'Mumbai', 'Maharashtra'), 
 ('110001', 'New Delhi', 'Delhi'),        
 ('110016', 'New Delhi', 'Delhi'),     
-('110075', 'New Delhi', 'Delhi');
+('110075',  'New Delhi', 'Delhi');
 
 
 -- Inserting 10 car models with varying fuel types, seating and pricing

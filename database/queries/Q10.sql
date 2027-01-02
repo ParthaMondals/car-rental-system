@@ -1,1 +1,0 @@
--- Query 10: Find the bookings whose recorded payment does not match the charge calculated from the number of rental days and the car's daily rate.

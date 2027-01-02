@@ -93,6 +93,7 @@ CREATE TABLE bookings (
     booking_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     pickup_date TIMESTAMP NOT NULL,
     return_date TIMESTAMP NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'BOOKED',
 
     FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
     FOREIGN KEY (driver_id) REFERENCES driver(driver_id),
